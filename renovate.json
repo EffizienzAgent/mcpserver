@@ -25,6 +25,17 @@
     {
       "matchPackageNames": ["frappe"],
       "automerge": false
+    },
+    {
+      "description": "Follow the version-16 branch by digest only, never switch FRAPPE_BRANCH to a release tag. Must match depName: packageName is the git URL.",
+      "matchDepNames": ["frappe"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false
+    },
+    {
+      "description": "Frappe v16 requires Python <3.15. Remove once the Frappe branch in versions.env allows 3.15 in its requires-python.",
+      "matchDepNames": ["python"],
+      "allowedVersions": "<3.15"
     }
   ]
 }
